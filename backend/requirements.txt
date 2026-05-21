@@ -1,0 +1,7 @@
+Flask
+flask-cors
+pymupdf
+python-docx
+scikit-learn
+nltk
+requests

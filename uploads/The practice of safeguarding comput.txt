@@ -1,0 +1,26 @@
+The practice of safeguarding computer systems, digital networks, and software applications from online attacks is known as cybersecurity. Usually, these digital threats attempt to view, alter, or wipe out confidential data, demand money via extortion, or disrupt company operations.
+    ```
+*   **What this tests:** This tests the limitations and strengths of TF-IDF. Because words like "cybersecurity", "networks", "attacks", and "money" still appear frequently, the cosine similarity will still detect a **moderate-to-high plagiarism score**, proving it catches structural copies even when someone swaps words.
+
+### Case C: Mixed Content ($\sim 20\%$ to $30\%$ Plagiarism Expected)
+*   **What to upload:** Create a file named `test_mixed.txt`. It combines a tiny bit of plagiarized text with a completely unique conclusion.
+*   **Input Text:**
+    
+```text
+    Python is an interpreted, high-level, general-purpose programming language. It is incredibly popular among modern software developers. My favorite thing to build with it is mobile applications using cross-platform development toolkits, because writing native code for both iOS and Android takes too much time.
+    ```
+*   **What this tests:** Verifies that the algorithm doesn't break or give a false $100\%$ just because the first sentence matches. The math will factor in all the unique words about mobile apps, diluting the score down to a **low/moderate threshold**.
+
+### Case D: Completely Unique ($0\%$ to $10\%$ Plagiarism Expected)
+*   **What to upload:** Create a file named `test_unique.txt` about a topic completely absent from your database.
+*   **Input Text:**
+    
+```text
+    Baking a cake requires precision, patience, and the right balance of ingredients. Flour provides the structure, sugar adds sweetness and moisture, while eggs act as an emulsifier to bind everything together in the oven.
+    ```
+*   **What this tests:** Verifies that your app does not generate false positives. Because none of these words exist in your cybersecurity or Python history files, the TF-IDF vectors will have no overlap, resulting in a **near-$0\%$ plagiarism score** (Unique status).
+
+---
+
+## How to Check Accuracy during your Evaluation
+When you run these cases, note down the percentages. If Case A gives you $100\%$, Case B gives you $50\%$, and Case D gives you $0\%$, your backend algorithm is perfectly calibrated and ready for presentation!
